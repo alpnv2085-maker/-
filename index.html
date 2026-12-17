@@ -326,3 +326,94 @@ next();
   };
 })();
   </script>
+<script>
+(() => {
+  // [الحكم، الشرح، المثال]
+  const T = [
+    ["الإظهار","ننطق النون الساكنة أو التنوين بوضوح قبل: ء هـ ع ح غ خ","مَنْ آمَنَ"],
+    ["الإدغام","ندخل النون الساكنة أو التنوين في الحرف التالي من: ي ر م ل و ن","مَن يَشَاءُ"],
+    ["الإقلاب","نقلب النون الساكنة أو التنوين ميماً مخفاة مع غنة قبل الباء","مِن بَعْدِ"],
+    ["الإخفاء","ننطقها بين الإظهار والإدغام مع غنة، قبل باقي الحروف","مِن قَبْلُ"],
+    ["القلقلة","اهتزاز في صوت الحرف الساكن من: ق ط ب ج د","قَدْ"],
+    ["الغنة","صوت جميل من الأنف بمقدار حركتين في النون والميم المشددتين","إِنَّ"],
+    ["المد الطبيعي","نمد الألف أو الواو أو الياء بمقدار حركتين","قَالَ"]
+  ];
+  const box = document.createElement("section");
+  box.style.cssText = "display:grid;gap:14px;padding:18px;border-radius:18px;background:#14594f;line-height:2";
+  box.innerHTML = "<h2 style='color:#ffd45c'>تلاوة وتجويد</h2><p>سورة النور بصوت القارئ إسلام صبحي<br><small>المصدر: MP3Quran.net</small></p><audio controls preload='none' style='width:100%' src='https://server14.mp3quran.net/islam/Rewayat-Hafs-A-n-Assem/024.mp3'></audio><h3></h3><p></p><div style='font-size:2.6rem;color:#ffd45c'></div><button>الحكم التالي</button>";
+  document.querySelector("footer").before(box);
+  const title = box.querySelector("h3"), text = box.querySelectorAll("p")[1];
+  const example = box.querySelector("div"), next = box.querySelector("button");
+  let i = 0;
+  function show() {
+    [title.textContent, text.textContent, example.textContent] = T[i];
+  }
+  next.onclick = () => { i = (i + 1) % T.length; show(); };
+  show();
+})();
+</script>
+<script>
+(() => {
+  const W = [["🐈","Cat"],["🐕","Dog"],["🍎","Apple"],["🐟","Fish"],["🚗","Car"],["🌳","Tree"]];
+  const box = document.createElement("section");
+  box.style.cssText = "display:grid;gap:14px;padding:18px;border-radius:18px;background:#8c3f5f";
+  box.innerHTML = "<h2 style='color:#ffd45c'>🧠 لعبة الذاكرة</h2><p></p><div style='display:grid;grid-template-columns:repeat(3,1fr);gap:10px' dir='ltr'></div><b aria-live='polite'></b><button>لعبة جديدة</button>";
+  document.querySelector("footer").before(box);
+  const info = box.querySelector("p"), grid = box.querySelector("div"), msg = box.querySelector("b");
+  let open = [], found = 0, round = 0, timer;
+
+  function start() {
+    clearTimeout(timer);
+    open = []; found = 0; round++;
+    info.textContent = "طابق الصورة مع الكلمة - الجولة " + round;
+    msg.textContent = "";
+    const cards = W.flatMap(([icon, word]) => [[icon, word], [word, word]]).sort(() => Math.random() - 0.5);
+    grid.replaceChildren(...cards.map(([face, key]) => {
+      const b = document.createElement("button");
+      b.textContent = "❓";
+      b.style.cssText = "height:76px;padding:0;font-size:1.4rem";
+      b.onclick = () => {
+        if (open.length === 2 || b.textContent !== "❓") return;
+        b.textContent = face;
+        open.push({ b, key });
+        if (open.length < 2) return;
+        const [x, y] = open;
+        if (x.key === y.key) {
+          open = [];
+          if (++found === W.length) msg.textContent = "أحسنت! وجدت كل البطاقات 🎉";
+        } else timer = setTimeout(() => { x.b.textContent = y.b.textContent = "❓"; open = []; }, 900);
+      };
+      return b;
+    }));
+  }
+  box.querySelector(":scope > button").onclick = start;
+  start();
+})();
+      </script>
+      <script>
+(() => {
+  const main = document.querySelector("main");
+  const $ = s => document.querySelector(s);
+  const games = [$("main > nav"), $("#score").parentElement, $("#word"), $("#slots"), $("#msg"), $("#tiles"), $("#undo").parentElement];
+  const pages = [["🎮 الألعاب", games]];
+  main.querySelectorAll(":scope > section").forEach(s => pages.push([s.querySelector("h2").textContent, [s]]));
+
+  const menu = document.createElement("div");
+  menu.className = "row";
+  function open(i) {
+    pages.forEach(([, items], k) => {
+      items.forEach(el => el.style.display = k !== i ? "none" : el.tagName === "SECTION" ? "grid" : "");
+      menu.children[k].style.background = k === i ? "#ffd45c" : "";
+    });
+    scrollTo(0, 0);
+  }
+  pages.forEach(([name], i) => {
+    const b = document.createElement("button");
+    b.textContent = name;
+    b.onclick = () => { document.querySelectorAll("audio").forEach(a => a.pause()); open(i); };
+    menu.append(b);
+  });
+  $("main > h1").after(menu);
+  open(0);
+})();
+      </script>
