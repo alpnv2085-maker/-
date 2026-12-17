@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ألعاب الحروف</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:'Readex Pro',Tahoma,sans-serif;background:#1f5f8b;color:#fff;min-height:100vh;text-align:center;padding:20px 14px}
+main{max-width:520px;margin:auto;display:grid;gap:18px}
+h1{font:400 2.6rem 'Lalezar',Tahoma,sans-serif;color:#ffd45c}
+nav,.row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+button{font:700 1rem 'Readex Pro',Tahoma,sans-serif;border:0;border-radius:14px;padding:12px 20px;background:#fff;color:#173b57;cursor:pointer}
+nav button[aria-pressed=true]{background:#ffd45c}
+.tile{width:60px;height:64px;padding:0;font:400 2.1rem 'Lalezar',Tahoma,sans-serif;background:#ffe9b0;box-shadow:0 6px 0 #c99a35}
+.tile:disabled{opacity:.25;box-shadow:none}
+.slot{width:52px;height:58px;border-bottom:4px solid #ffd45c;font:400 2.1rem 'Lalezar',Tahoma,sans-serif}
+#word{font:400 3.4rem 'Lalezar',Tahoma,sans-serif;min-height:90px;display:grid;place-items:center}
+#msg{min-height:28px;font-weight:700}
+button:focus-visible{outline:3px solid #7fffd4;outline-offset:3px}
+footer{opacity:.7;font-size:.8rem}
+</style>
+</head>
+<body>
+<main>
+  <h1>ألعاب الحروف</h1>
+  <nav>
+    <button id="m1" aria-pressed="true">تجميع الأحرف</button>
+    <button id="m2" aria-pressed="false">تفكيك الكلمة</button>
+  </nav>
+  <div>النقاط: <b id="score">0</b></div>
+  <div id="word"></div>
+  <div class="row" id="slots"></div>
+  <div id="msg" aria-live="polite"></div>
+  <div class="row" id="tiles"></div>
+  <div class="row">
+    <button id="undo">تراجع</button>
+    <button id="skip">كلمة أخرى</button>
+  </div>
+  <footer>تطوير: البراء ابراهيم</footer>
+</main>
+<script>
+// أضف كلماتك هنا: [الكلمة، التلميح]
+const WORDS = [["كتاب","نقرأ فيه"],["قمر","يضيء الليل"],["مدرسة","مكان للتعلم"],["تفاحة","فاكهة"],["أسد","ملك الغابة"],["سيارة","وسيلة نقل"],["بحر","ماؤه مالح"],["شجرة","لها أوراق"],["حاسوب","جهاز ذكي"],["عصفور","طائر صغير"],["نافذة","يدخل منها الضوء"],["مفتاح","يفتح الباب"]];
+const $ = id => document.getElementById(id);
+let mode = 1, word = "", picks = [], score = 0, last = -1, done = false;
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+function next() {
+  let i;
+  do i = Math.floor(Math.random() * WORDS.length); while (i === last);
+  last = i; word = WORDS[i][0]; picks = []; done = false;
+  $("word").textContent = mode === 1 ? WORDS[i][1] : word;
+  $("word").style.fontSize = mode === 1 ? "1.8rem" : "";
+  $("msg").textContent = mode === 1 ? "رتّب الحروف لتكوّن الكلمة" : "اختر حروف الكلمة بالترتيب";
+  let letters = [...word];
+  if (mode === 2) letters.push(...shuffle([..."بتجدرسصعفقلمنهوي"].filter(c => !word.includes(c))).slice(0, 3));
+  do shuffle(letters); while (letters.join("") === word);
+  $("tiles").replaceChildren(...letters.map(c => {
+    const b = document.createElement("button");
+    b.className = "tile"; b.textContent = c;
+    b.onclick = () => pick(b);
+    return b;
+  }));
+  draw();
+}
+
+function draw() {
+  $("slots").replaceChildren(...[...word].map((_, i) => {
+    const s = document.createElement("div");
+    s.className = "slot"; s.textContent = picks[i]?.textContent || "";
+    return s;
+  }));
+}
+
+function pick(b) {
+  if (done || picks.length >= word.length) return;
+  b.disabled = true; picks.push(b); draw();
+  if (picks.length < word.length) return;
+  if (picks.map(p => p.textContent).join("") === word) {
+    done = true;
+    $("score").textContent = score += 10;
+    $("msg").textContent = "أحسنت! إجابة صحيحة 🎉";
+    setTimeout(() => { if (done) next(); }, 1400);
+  } else $("msg").textContent = "حاول مرة أخرى، اضغط تراجع";
+}
+
+$("undo").onclick = () => { if (!done && picks.length) { picks.pop().disabled = false; draw(); $("msg").textContent = ""; } };
+$("skip").onclick = next;
+[1, 2].forEach(n => $("m" + n).onclick = () => {
+  mode = n;
+  [1, 2].forEach(k => $("m" + k).setAttribute("aria-pressed", k === n));
+  next();
+});
+next();
+</script>
+</body>
+</html>
