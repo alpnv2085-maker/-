@@ -144,3 +144,77 @@ next();
   ask();
 })();
 </script>
+<script>
+(() => {
+  // القط المساعد
+  const cat = document.createElement("div");
+  cat.style.cssText = "position:fixed;bottom:10px;right:10px;left:10px;display:flex;align-items:end;gap:8px;pointer-events:none;text-align:right";
+  cat.innerHTML = "<span style='font-size:56px'>🐈</span><span aria-live='polite' style='background:#fff;color:#173b57;padding:10px 14px;border-radius:16px;font-weight:700'>مرحباً! أنا هنا لأساعدك</span>";
+  document.body.append(cat);
+  document.body.style.paddingBottom = "100px";
+  const bubble = cat.lastChild;
+
+  function speak(text, lang) {
+    if (!window.speechSynthesis) return;
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang; u.pitch = 1.5; u.rate = 0.85;
+    speechSynthesis.speak(u);
+  }
+  function say(text) {
+    bubble.textContent = text;
+    speechSynthesis?.cancel();
+    speak(text, "ar-SA");
+  }
+  const one = a => a[Math.floor(Math.random() * a.length)];
+  const good = ["أحسنت يا بطل!", "رائع جداً!", "ممتاز، استمر!"];
+  const retry = ["لا بأس، حاول مرة أخرى", "أنت قادر، لا تستسلم!", "الخطأ يعلمنا، هيا نحاول"];
+
+  // يتابع نتائج الألعاب السابقة
+  let prev = "";
+  new MutationObserver(() => {
+    const now = [...document.querySelectorAll("#msg, section b")].map(e => e.textContent);
+    const changed = now.filter(t => !prev.includes(t));
+    prev = now.join("\n");
+    if (changed.some(t => t.startsWith("أحسنت"))) say(one(good));
+    else if (changed.some(t => t.startsWith("حاول") || t.startsWith("الإجابة"))) say(one(retry));
+  }).observe(document.querySelector("main"), { childList: true, subtree: true });
+
+  // تعلم الإنجليزية: [الكلمة، المعنى، الصورة]
+  const W = [["Cat","قط","🐈"],["Dog","كلب","🐕"],["Apple","تفاحة","🍎"],["Book","كتاب","📖"],["Sun","شمس","☀️"],["Fish","سمكة","🐟"],["House","بيت","🏠"],["Car","سيارة","🚗"],["Water","ماء","💧"],["Tree","شجرة","🌳"]];
+  const box = document.createElement("section");
+  box.style.cssText = "display:grid;gap:14px;padding:18px;border-radius:18px;background:#2b7a4b";
+  box.innerHTML = "<h2 style='color:#ffd45c'>تعلم الإنجليزية</h2><progress max='10' value='0' style='width:100%'></progress><div style='font-size:72px'></div><h3 dir='ltr' style='font-size:2rem'></h3><button>🔊 استمع</button><p>ما معنى هذه الكلمة؟</p><div class='row'></div>";
+  document.querySelector("footer").before(box);
+  const [bar, pic, title, listen, row] = ["progress", "div", "h3", "button", ".row"].map(s => box.querySelector(s));
+  let i = 0;
+  const mix = a => a.sort(() => Math.random() - 0.5);
+
+  function lesson() {
+    const [en, ar, icon] = W[i];
+    let done = false;
+    pic.textContent = icon;
+    title.textContent = en;
+    listen.onclick = () => { speechSynthesis?.cancel(); speak(en, "en-US"); };
+    const others = mix(W.filter(w => w[1] !== ar)).slice(0, 2).map(w => w[1]);
+    row.replaceChildren(...mix([ar, ...others]).map(a => {
+      const b = document.createElement("button");
+      b.textContent = a;
+      b.onclick = () => {
+        if (done) return;
+        if (a !== ar) { say(one(retry)); return; }
+        done = true;
+        bar.value = i + 1;
+        say(one(good) + " " + ar);
+        speak(en, "en-US");
+        setTimeout(() => {
+          i = (i + 1) % W.length;
+          if (i === 0) { bar.value = 0; say("مبروك! أنهيت الدرس"); }
+          lesson();
+        }, 3000);
+      };
+      return b;
+    }));
+  }
+  lesson();
+})();
+</script>
