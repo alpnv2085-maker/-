@@ -2,440 +2,121 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ألعاب الحروف</title>
-<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مقالب وضحك | البراء ابراهيم حسن</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@500;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0}
-body{font-family:'Readex Pro',Tahoma,sans-serif;background:#1f5f8b;color:#fff;min-height:100vh;text-align:center;padding:20px 14px}
-main{max-width:520px;margin:auto;display:grid;gap:18px}
-h1{font:400 2.6rem 'Lalezar',Tahoma,sans-serif;color:#ffd45c}
-nav,.row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-button{font:700 1rem 'Readex Pro',Tahoma,sans-serif;border:0;border-radius:14px;padding:12px 20px;background:#fff;color:#173b57;cursor:pointer}
-nav button[aria-pressed=true]{background:#ffd45c}
-.tile{width:60px;height:64px;padding:0;font:400 2.1rem 'Lalezar',Tahoma,sans-serif;background:#ffe9b0;box-shadow:0 6px 0 #c99a35}
-.tile:disabled{opacity:.25;box-shadow:none}
-.slot{width:52px;height:58px;border-bottom:4px solid #ffd45c;font:400 2.1rem 'Lalezar',Tahoma,sans-serif}
-#word{font:400 3.4rem 'Lalezar',Tahoma,sans-serif;min-height:90px;display:grid;place-items:center}
-#msg{min-height:28px;font-weight:700}
-button:focus-visible{outline:3px solid #7fffd4;outline-offset:3px}
-footer{opacity:.7;font-size:.8rem}
+*{box-sizing:border-box}
+body{margin:0;background:#ffd23f;color:#1d1240;font:500 18px/1.7 Tajawal,sans-serif}
+header{background:#5b2be0;color:#fff;text-align:center;padding:24px 12px}
+h1,h2{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;margin:0 0 8px}
+h1{font-size:2.6rem;line-height:1.3}
+main{max-width:520px;margin:auto;padding:14px}
+section{background:#fff;border:3px solid #1d1240;border-radius:18px;box-shadow:5px 5px 0 #1d1240;padding:16px;margin-bottom:22px;text-align:center}
+button,a.btn{display:block;width:100%;margin:8px 0;padding:12px;font:800 1rem Tajawal,sans-serif;background:#ff5c8a;color:#1d1240;border:3px solid #1d1240;border-radius:12px;cursor:pointer;text-decoration:none}
+img{width:100%;height:260px;object-fit:cover;border-radius:12px;background:#eee}
+#face{font-size:80px}
+.talk #face{animation:s .25s infinite alternate}
+@keyframes s{to{transform:rotate(12deg) scale(1.1)}}
+#run{width:auto;display:inline-block;position:relative;transition:.15s}
 </style>
 </head>
 <body>
+<header>
+  <h1>موقع الضحك والمقالب 😂</h1>
+  <div>مطور البرنامج: <b>البراء ابراهيم حسن</b></div>
+</header>
 <main>
-  <h1>ألعاب الحروف</h1>
-  <nav>
-    <button id="m1" aria-pressed="true">تجميع الأحرف</button>
-    <button id="m2" aria-pressed="false">تفكيك الكلمة</button>
-  </nav>
-  <div>النقاط: <b id="score">0</b></div>
-  <div id="word"></div>
-  <div class="row" id="slots"></div>
-  <div id="msg" aria-live="polite"></div>
-  <div class="row" id="tiles"></div>
-  <div class="row">
-    <button id="undo">تراجع</button>
-    <button id="skip">كلمة أخرى</button>
-  </div>
-  <footer>تطوير: البراء ابراهيم</footer>
+<section id="guy">
+  <h2>عمك حمدان بيتكلم</h2>
+  <div id="face">👳🏾‍♂️</div>
+  <p id="say">يا زول حبابك! اضغط الزر وأسمع الكلام</p>
+  <button onclick="talk()">كلمني يا عم حمدان 🔊</button>
+</section>
+
+<section>
+  <h2>اختبر غباءك 🧠</h2>
+  <p id="q">جاهز يا عبقري زمانك؟</p>
+  <div id="opts"><button onclick="start()">أيوه، أبدأ</button></div>
+</section>
+
+<section>
+  <h2>نكتة على السريع</h2>
+  <p id="joke">داير تضحك؟</p>
+  <button onclick="joke()">هات نكتة</button>
+</section>
+
+<section>
+  <h2>صور حقيقية تفطس</h2>
+  <img id="pic" src="https://cataas.com/cat" alt="صورة مضحكة">
+  <p id="cap">دا إنت لمن يقولوا ليك الكهربا جات</p>
+  <button onclick="pic()">صورة تانية</button>
+</section>
+
+<section>
+  <h2>مقلب 😈</h2>
+  <p>اضغط عشان تكسب مليون جنيه</p>
+  <button id="run">استلم المليون 💰</button>
+  <button onclick="virus()">ما تضغط هنا أبداً ⚠️</button>
+  <p id="pr"></p>
+</section>
+
+<a class="btn" href="https://wa.me/249902391276">راسل المطور في واتساب 💬</a>
 </main>
 <script>
-// أضف كلماتك هنا: [الكلمة، التلميح]
-const WORDS = [["كتاب","نقرأ فيه"],["قمر","يضيء الليل"],["مدرسة","مكان للتعلم"],["تفاحة","فاكهة"],["أسد","ملك الغابة"],["سيارة","وسيلة نقل"],["بحر","ماؤه مالح"],["شجرة","لها أوراق"],["حاسوب","جهاز ذكي"],["عصفور","طائر صغير"],["نافذة","يدخل منها الضوء"],["مفتاح","يفتح الباب"]];
-const $ = id => document.getElementById(id);
-let mode = 1, word = "", picks = [], score = 0, last = -1, done = false;
-const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const $=id=>document.getElementById(id);
+const pick=a=>a[Math.random()*a.length|0];
 
-function next() {
-  let i;
-  do i = Math.floor(Math.random() * WORDS.length); while (i === last);
-  last = i; word = WORDS[i][0]; picks = []; done = false;
-  $("word").textContent = mode === 1 ? WORDS[i][1] : word;
-  $("word").style.fontSize = mode === 1 ? "1.8rem" : "";
-  $("msg").textContent = mode === 1 ? "رتّب الحروف لتكوّن الكلمة" : "اختر حروف الكلمة بالترتيب";
-  let letters = [...word];
-  if (mode === 2) letters.push(...shuffle([..."بتجدرسصعفقلمنهوي"].filter(c => !word.includes(c))).slice(0, 3));
-  do shuffle(letters); while (letters.join("") === word);
-  $("tiles").replaceChildren(...letters.map(c => {
-    const b = document.createElement("button");
-    b.className = "tile"; b.textContent = c;
-    b.onclick = () => pick(b);
-    return b;
-  }));
-  draw();
+const talks=["يا زول إنت شكلك ما فطرت، أمشي أكل ليك فول وتعال","والله وشك دا داير ليهو شحن","أنا قلت ليك أضغط، ما قلت ليك أصدق","الجو سخن شديد، حتى النكتة عرقت","يا حليلك، قاعد تكلم في تلفون","كباية شاي بلبن ولقيمات، وبعدها نتفاهم","إنت زول مهم شديد، بس ما عارفين مهم في شنو"];
+function talk(){
+  const t=pick(talks);$('say').textContent=t;$('guy').classList.add('talk');
+  const stop=()=>$('guy').classList.remove('talk');
+  if(!window.speechSynthesis){setTimeout(stop,2000);return}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.pitch=.8;u.onend=u.onerror=stop;
+  speechSynthesis.speak(u);setTimeout(stop,7000);
 }
 
-function draw() {
-  $("slots").replaceChildren(...[...word].map((_, i) => {
-    const s = document.createElement("div");
-    s.className = "slot"; s.textContent = picks[i]?.textContent || "";
-    return s;
-  }));
+/* [السؤال, الخيارات, رقم الإجابة الصاح] */
+const Q=[
+["لو سبقت التاني في السباق، بقيت الكم؟",["الأول","التاني","التالت"],1],
+["كم شهر فيه ٢٨ يوم؟",["شهر واحد","شهرين","كل الشهور"],2],
+["أيهما أتقل: كيلو حديد ولا كيلو قطن؟",["الحديد","القطن","الاتنين زي بعض"],2],
+["أبو سارة عنده ٣ بنات: نونا ونانا، والتالتة منو؟",["نينا","سارة","نونو"],1],
+["عندك ٣ برتقالات وشلت منهن ٢، عندك كم؟",["١","٢","٣"],1],
+["ديك باض فوق سقف، البيضة بتقع وين؟",["يمين","شمال","الديك ما بيبيض"],2]];
+let i,s;
+function start(){i=0;s=0;show()}
+function show(){
+  if(i==Q.length)return end();
+  const [q,o,a]=Q[i];$('q').textContent=q;$('opts').innerHTML='';
+  o.forEach((x,n)=>{const b=document.createElement('button');b.textContent=x;
+    b.onclick=()=>{if(n==a)s++;$('opts').innerHTML='';
+      $('q').textContent=n==a?pick(["صاح! غشيت من منو؟","أوو، طلعت بتفهم 👏"]):pick(["غلط يا فردة 😂","يا زول ركز معانا!"]);
+      i++;setTimeout(show,1400)};
+    $('opts').appendChild(b)});
+}
+function end(){
+  const r=s==Q.length?"عبقري! إنت أكيد قريت الأسئلة قبل كدا 🤓":s>2?"نص نص.. محتاج كباية قهوة ☕":"مبروك! أخدت الدكتوراة في الغباء 🎓😂";
+  $('q').textContent=`جبت ${s} من ${Q.length}. ${r}`;
+  $('opts').innerHTML='<button onclick="start()">أحاول تاني</button>';
 }
 
-function pick(b) {
-  if (done || picks.length >= word.length) return;
-  b.disabled = true; picks.push(b); draw();
-  if (picks.length < word.length) return;
-  if (picks.map(p => p.textContent).join("") === word) {
-    done = true;
-    $("score").textContent = score += 10;
-    $("msg").textContent = "أحسنت! إجابة صحيحة 🎉";
-    setTimeout(() => { if (done) next(); }, 1400);
-  } else $("msg").textContent = "حاول مرة أخرى، اضغط تراجع";
-}
+const J=["واحد سأل صاحبو: ليه شايل الباب معاك؟ قال ليهو: ضيعت المفتاح، خايف زول يلقاهو ويفتحو","الأستاذ: أديني جملة فيها سكر. الطالب: شربت الشاي. الأستاذ: وين السكر؟ الطالب: ذاب يا أستاذ","واحد اشترى ساعة ضد الموية، بقى ما بيشرب وهو لابسها","زول قال لأمو: أنا داير أنوم بدري. صحى لقى نفسو لسه ماسك التلفون والديك بيعوعي","الدكتور: لازم ترتاح من التفكير. المريض: أبشر، أنا أصلاً ما بديت"];
+let j=0;function joke(){$('joke').textContent=J[j++%J.length]}
 
-$("undo").onclick = () => { if (!done && picks.length) { picks.pop().disabled = false; draw(); $("msg").textContent = ""; } };
-$("skip").onclick = next;
-[1, 2].forEach(n => $("m" + n).onclick = () => {
-  mode = n;
-  [1, 2].forEach(k => $("m" + k).setAttribute("aria-pressed", k === n));
-  next();
-});
-next();
+const P=[["https://cataas.com/cat","دا إنت لمن يقولوا ليك الكهربا جات"],["https://placedog.net/600/400?id=12","لمن تشم ريحة الملاح من بعيد"],["https://placedog.net/600/400?id=37","أنا ما نمت، كنت بفكر وعيوني مقفولة"],["https://cataas.com/cat?n=2","لمن صاحبك يقول ليك: سلفني"]];
+let k=0;function pic(){const [u,c]=P[++k%P.length];$('pic').src=u;$('cap').textContent=c}
+
+let esc=0;
+$('run').onclick=()=>{
+  if(++esc<6){$('run').style.transform=`translate(${Math.random()*160-80}px,${Math.random()*80-40}px)`;$('pr').textContent="ألحقني لو راجل 🏃"}
+  else{esc=0;$('run').style.transform='';$('pr').textContent="مبروك! كسبت مليون.. ضحكة 😂 المليون الحقيقي عند أمك"}
+};
+function virus(){
+  let n=0;const t=setInterval(()=>{n+=20;$('pr').textContent=`جاري مسح صور تلفونك... ${n}%`;
+    if(n==100){clearInterval(t);$('pr').textContent="هههه خفت مش؟ دا مقلب يا زول 😂"}},600);
+}
 </script>
 </body>
 </html>
-<script>
-(() => {
-  // [السؤال، الإجابة الصحيحة، خطأ، خطأ]
-  const Q = [
-    ["من أول الأنبياء؟","آدم","نوح","إدريس"],
-    ["من النبي الذي صنع السفينة؟","نوح","هود","صالح"],
-    ["من النبي الذي ابتلعه الحوت؟","يونس","يوسف","لوط"],
-    ["من النبي الملقب بكليم الله؟","موسى","عيسى","هارون"],
-    ["من النبي الملقب بخليل الله؟","إبراهيم","إسماعيل","إسحاق"],
-    ["من النبي الذي يُضرب به المثل في الصبر؟","أيوب","سليمان","زكريا"],
-    ["من النبي الذي ألان الله له الحديد؟","داود","يحيى","شعيب"],
-    ["من خاتم الأنبياء؟","محمد ﷺ","عيسى","موسى"],
-    ["كم عدد أركان الإسلام؟","خمسة","أربعة","ستة"],
-    ["كم عدد الصلوات المفروضة في اليوم؟","خمس","ثلاث","سبع"],
-    ["في أي شهر يصوم المسلمون الفرض؟","رمضان","شوال","رجب"],
-    ["ما أول سورة في المصحف؟","الفاتحة","البقرة","الإخلاص"],
-    ["كم عدد سور القرآن الكريم؟","114","110","120"]
-  ];
-  const box = document.createElement("section");
-  box.style.cssText = "display:grid;gap:14px;padding:18px;border-radius:18px;background:#173b57";
-  box.innerHTML = "<h2 style='color:#ffd45c'>أسئلة دينية</h2><p></p><div class='row'></div><b aria-live='polite'></b>";
-  document.querySelector("footer").before(box);
-  const q = box.querySelector("p"), row = box.querySelector(".row"), msg = box.querySelector("b");
-  let i = 0, points = 0;
-  const mix = a => a.sort(() => Math.random() - 0.5);
-  mix(Q);
-  function ask() {
-    const [text, right, ...wrong] = Q[i];
-    let answered = false;
-    q.textContent = text;
-    msg.textContent = "النقاط: " + points;
-    row.replaceChildren(...mix([right, ...wrong]).map(a => {
-      const b = document.createElement("button");
-      b.textContent = a;
-      b.onclick = () => {
-        if (answered) return;
-        answered = true;
-        if (a === right) points += 10;
-        msg.textContent = (a === right ? "أحسنت! ✅" : "الإجابة الصحيحة: " + right) + " | النقاط: " + points;
-        setTimeout(() => { i = (i + 1) % Q.length; ask(); }, 1800);
-      };
-      return b;
-    }));
-  }
-  ask();
-})();
-</script>
-<script>
-(() => {
-  // القط المساعد
-  const cat = document.createElement("div");
-  cat.style.cssText = "position:fixed;bottom:10px;right:10px;left:10px;display:flex;align-items:end;gap:8px;pointer-events:none;text-align:right";
-  cat.innerHTML = "<span style='font-size:56px'>🐈</span><span aria-live='polite' style='background:#fff;color:#173b57;padding:10px 14px;border-radius:16px;font-weight:700'>مرحباً! أنا هنا لأساعدك</span>";
-  document.body.append(cat);
-  document.body.style.paddingBottom = "100px";
-  const bubble = cat.lastChild;
-
-  function speak(text, lang) {
-    if (!window.speechSynthesis) return;
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = lang; u.pitch = 1.5; u.rate = 0.85;
-    speechSynthesis.speak(u);
-  }
-  function say(text) {
-    bubble.textContent = text;
-    speechSynthesis?.cancel();
-    speak(text, "ar-SA");
-  }
-  const one = a => a[Math.floor(Math.random() * a.length)];
-  const good = ["أحسنت يا بطل!", "رائع جداً!", "ممتاز، استمر!"];
-  const retry = ["لا بأس، حاول مرة أخرى", "أنت قادر، لا تستسلم!", "الخطأ يعلمنا، هيا نحاول"];
-
-  // يتابع نتائج الألعاب السابقة
-  let prev = "";
-  new MutationObserver(() => {
-    const now = [...document.querySelectorAll("#msg, section b")].map(e => e.textContent);
-    const changed = now.filter(t => !prev.includes(t));
-    prev = now.join("\n");
-    if (changed.some(t => t.startsWith("أحسنت"))) say(one(good));
-    else if (changed.some(t => t.startsWith("حاول") || t.startsWith("الإجابة"))) say(one(retry));
-  }).observe(document.querySelector("main"), { childList: true, subtree: true });
-
-  // تعلم الإنجليزية: [الكلمة، المعنى، الصورة]
-  const W = [["Cat","قط","🐈"],["Dog","كلب","🐕"],["Apple","تفاحة","🍎"],["Book","كتاب","📖"],["Sun","شمس","☀️"],["Fish","سمكة","🐟"],["House","بيت","🏠"],["Car","سيارة","🚗"],["Water","ماء","💧"],["Tree","شجرة","🌳"]];
-  const box = document.createElement("section");
-  box.style.cssText = "display:grid;gap:14px;padding:18px;border-radius:18px;background:#2b7a4b";
-  box.innerHTML = "<h2 style='color:#ffd45c'>تعلم الإنجليزية</h2><progress max='10' value='0' style='width:100%'></progress><div style='font-size:72px'></div><h3 dir='ltr' style='font-size:2rem'></h3><button>🔊 استمع</button><p>ما معنى هذه الكلمة؟</p><div class='row'></div>";
-  document.querySelector("footer").before(box);
-  const [bar, pic, title, listen, row] = ["progress", "div", "h3", "button", ".row"].map(s => box.querySelector(s));
-  let i = 0;
-  const mix = a => a.sort(() => Math.random() - 0.5);
-
-  function lesson() {
-    const [en, ar, icon] = W[i];
-    let done = false;
-    pic.textContent = icon;
-    title.textContent = en;
-    listen.onclick = () => { speechSynthesis?.cancel(); speak(en, "en-US"); };
-    const others = mix(W.filter(w => w[1] !== ar)).slice(0, 2).map(w => w[1]);
-    row.replaceChildren(...mix([ar, ...others]).map(a => {
-      const b = document.createElement("button");
-      b.textContent = a;
-      b.onclick = () => {
-        if (done) return;
-        if (a !== ar) { say(one(retry)); return; }
-        done = true;
-        bar.value = i + 1;
-        say(one(good) + " " + ar);
-        speak(en, "en-US");
-        setTimeout(() => {
-          i = (i + 1) % W.length;
-          if (i === 0) { bar.value = 0; say("مبروك! أنهيت الدرس"); }
-          lesson();
-        }, 3000);
-      };
-      return b;
-    }));
-  }
-  lesson();
-})();
-</script>
-<script>
-(() => {
-  // [العنوان، الشرح، السؤال، الصحيحة، خطأ، خطأ]
-  const P = [
-    ["الآيات 1–10: حماية الكرامة","تبدأ السورة بأحكام تحفظ الأخلاق وكرامة الناس، وتعلمنا ألا نتهم أحداً بدون دليل.","هل نتهم الناس بدون دليل؟","لا، أبداً","نعم","أحياناً"],
-    ["الآيات 11–26: حادثة الإفك","أثناء العودة من غزوة بني المصطلق تأخرت أم المؤمنين عائشة رضي الله عنها تبحث عن عقدها، فرحل الجيش. وجدها الصحابي صفوان بن المعطل وأوصلها بأدب. نشر المنافقون كلاماً كاذباً عنها، فحزنت كثيراً وصبرت نحو شهر، ثم أنزل الله براءتها. نتعلم: لا ننشر الإشاعات ونظن بالناس خيراً.","من الذي برّأ عائشة رضي الله عنها؟","الله تعالى في القرآن","التجار","الشعراء"],
-    ["الآيات 27–34: آداب وعفة","نستأذن ونسلّم قبل دخول بيوت الآخرين، ونغض البصر، ونلتزم الحياء والستر.","ماذا نفعل قبل دخول بيت غيرنا؟","نستأذن ونسلّم","ندخل مباشرة","ننظر من النافذة"],
-    ["الآيات 35–40: النور","الله نور السماوات والأرض، ويهدي المؤمنين بنوره. ومن صفاتهم أن التجارة لا تشغلهم عن ذكر الله والصلاة. أما أعمال الكافرين فشبهها الله بالسراب والظلمات.","ما الذي لا يشغل المؤمنين عن الصلاة؟","التجارة والبيع","طلب العلم","بر الوالدين"],
-    ["الآيات 41–46: قدرة الله","كل المخلوقات تسبّح الله، حتى الطير. وهو الذي يسوق السحاب وينزل المطر، وخلق كل دابة من ماء.","من ماذا خلق الله كل دابة؟","من ماء","من حجر","من خشب"],
-    ["الآيات 47–57: الطاعة","المنافقون يقولون ولا يطيعون، أما المؤمنون فيقولون: سمعنا وأطعنا. ووعد الله المؤمنين الصالحين بالاستخلاف والأمن.","ماذا يقول المؤمنون؟","سمعنا وأطعنا","لا نريد","سنفكر لاحقاً"],
-    ["الآيات 58–61: استئذان الأطفال","يستأذن الأطفال على أهلهم في ثلاثة أوقات: قبل الفجر، ووقت الظهيرة، وبعد العشاء. وإذا دخلنا البيوت نسلّم.","أي وقت من أوقات الاستئذان؟","بعد العشاء","الضحى","العصر"],
-    ["الآيات 62–64: احترام الرسول ﷺ","المؤمنون لا ينصرفون من الأمر الجامع حتى يستأذنوا الرسول ﷺ، ويحترمونه. والله يعلم كل شيء.","ماذا يفعل المؤمن قبل الانصراف؟","يستأذن","ينصرف خفية","يرفع صوته"]
-  ];
-  const box = document.createElement("section");
-  box.style.cssText = "display:grid;gap:14px;padding:18px;border-radius:18px;background:#5b3f8c;line-height:2";
-  box.innerHTML = "<h2 style='color:#ffd45c'>سورة النور</h2><div class='row'></div><h3></h3><p></p><p></p><div class='row'></div><b aria-live='polite'></b>";
-  document.querySelector("footer").before(box);
-  const [nav, row] = box.querySelectorAll(".row");
-  const [story, question] = box.querySelectorAll("p");
-  const title = box.querySelector("h3"), msg = box.querySelector("b");
-
-  function show(i) {
-    const [name, text, q, right, ...wrong] = P[i];
-    title.textContent = name;
-    story.textContent = text;
-    question.textContent = "❓ " + q;
-    msg.textContent = "";
-    row.replaceChildren(...[right, ...wrong].sort(() => Math.random() - 0.5).map(a => {
-      const b = document.createElement("button");
-      b.textContent = a;
-      b.onclick = () => msg.textContent = a === right ? "أحسنت! ✅" : "حاول مرة أخرى";
-      return b;
-    }));
-    [...nav.children].forEach((b, k) => b.style.background = k === i ? "#ffd45c" : "");
-  }
-  P.forEach((_, i) => {
-    const b = document.createElement("button");
-    b.textContent = i + 1;
-    b.onclick = () => show(i);
-    nav.append(b);
-  });
-  show(0);
-})();
-</script>
-<script>
-(() => {
-  const PRIZES = [[5,"🥉","الميدالية البرونزية"],[10,"🥈","الميدالية الفضية"],[20,"🥇","الميدالية الذهبية"],[30,"🏆","كأس البطل"]];
-  let stars = 0;
-  try { stars = Number(localStorage.getItem("stars")) || 0; } catch (e) {}
-  const done = new Set();
-
-  const bar = document.createElement("div");
-  bar.style.cssText = "position:sticky;top:6px;z-index:5;background:#fff;color:#173b57;padding:10px;border-radius:14px;font-weight:700";
-  document.querySelector("main").prepend(bar);
-
-  const pop = document.createElement("div");
-  pop.style.cssText = "position:fixed;top:35%;left:10%;right:10%;z-index:10;background:#ffd45c;color:#173b57;padding:24px;border-radius:24px;font-size:1.5rem;font-weight:700;display:none";
-  document.body.append(pop);
-
-  function draw() {
-    const won = PRIZES.filter(p => stars >= p[0]).map(p => p[1]).join(" ");
-    bar.textContent = "⭐ " + stars + "  " + won;
-  }
-
-  function reward(key) {
-    if (done.has(key)) return; // لا تتكرر النجمة لنفس السؤال
-    done.add(key);
-    stars++;
-    try { localStorage.setItem("stars", stars); } catch (e) {}
-    draw();
-    const prize = PRIZES.find(p => p[0] === stars);
-    if (prize) {
-      pop.textContent = "مبروك! ربحت " + prize[2] + " " + prize[1];
-      pop.style.display = "block";
-      setTimeout(() => pop.style.display = "none", 3000);
-    }
-  }
-
-  new MutationObserver(list => list.forEach(m => {
-    const el = m.target;
-    if (el.tagName === "PROGRESS") {
-      if (el.value > 0) reward("en" + el.value);
-    } else if ((el.id === "msg" || (el.tagName === "B" && el.closest("section"))) && el.textContent.startsWith("أحسنت")) {
-      const box = el.closest("section");
-      reward(box ? box.querySelector("h3, p").textContent : "w" + document.getElementById("word").textContent);
-    }
-  })).observe(document.querySelector("main"), { childList: true, subtree: true, attributes: true, attributeFilter: ["value"] });
-
-  draw();
-})();
-  </script>
-  <script>
-(() => {
-  const w = document.createElement("div");
-  w.style.cssText = "position:fixed;inset:0;z-index:100;background:#1f5f8b;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:24px;padding:24px;text-align:center";
-  w.innerHTML = "<div style='font-size:90px'>🐈</div><h2 style=\"font:400 2.4rem 'Lalezar',Tahoma,sans-serif;color:#ffd45c;line-height:1.6\">مرحبا بيك في موقع البراء ابراهيم حسن للتعليم</h2><button style='font-size:1.4rem;padding:14px 48px;background:#ffd45c'>ابدأ 🚀</button>";
-  document.body.append(w);
-  w.querySelector("button").onclick = () => {
-    w.remove();
-    if (window.speechSynthesis) {
-      const u = new SpeechSynthesisUtterance("مرحبا بيك في موقع البراء ابراهيم حسن للتعليم");
-      u.lang = "ar-SA";
-      u.pitch = 1.8;
-      speechSynthesis.speak(u);
-    }
-  };
-})();
-  </script>
-<script>
-(() => {
-  // [الحكم، الشرح، المثال]
-  const T = [
-    ["الإظهار","ننطق النون الساكنة أو التنوين بوضوح قبل: ء هـ ع ح غ خ","مَنْ آمَنَ"],
-    ["الإدغام","ندخل النون الساكنة أو التنوين في الحرف التالي من: ي ر م ل و ن","مَن يَشَاءُ"],
-    ["الإقلاب","نقلب النون الساكنة أو التنوين ميماً مخفاة مع غنة قبل الباء","مِن بَعْدِ"],
-    ["الإخفاء","ننطقها بين الإظهار والإدغام مع غنة، قبل باقي الحروف","مِن قَبْلُ"],
-    ["القلقلة","اهتزاز في صوت الحرف الساكن من: ق ط ب ج د","قَدْ"],
-    ["الغنة","صوت جميل من الأنف بمقدار حركتين في النون والميم المشددتين","إِنَّ"],
-    ["المد الطبيعي","نمد الألف أو الواو أو الياء بمقدار حركتين","قَالَ"]
-  ];
-  const box = document.createElement("section");
-  box.style.cssText = "display:grid;gap:14px;padding:18px;border-radius:18px;background:#14594f;line-height:2";
-  box.innerHTML = "<h2 style='color:#ffd45c'>تلاوة وتجويد</h2><p>سورة النور بصوت القارئ إسلام صبحي<br><small>المصدر: MP3Quran.net</small></p><audio controls preload='none' style='width:100%' src='https://server14.mp3quran.net/islam/Rewayat-Hafs-A-n-Assem/024.mp3'></audio><h3></h3><p></p><div style='font-size:2.6rem;color:#ffd45c'></div><button>الحكم التالي</button>";
-  document.querySelector("footer").before(box);
-  const title = box.querySelector("h3"), text = box.querySelectorAll("p")[1];
-  const example = box.querySelector("div"), next = box.querySelector("button");
-  let i = 0;
-  function show() {
-    [title.textContent, text.textContent, example.textContent] = T[i];
-  }
-  next.onclick = () => { i = (i + 1) % T.length; show(); };
-  show();
-})();
-</script>
-<script>
-(() => {
-  const W = [["🐈","Cat"],["🐕","Dog"],["🍎","Apple"],["🐟","Fish"],["🚗","Car"],["🌳","Tree"]];
-  const box = document.createElement("section");
-  box.style.cssText = "display:grid;gap:14px;padding:18px;border-radius:18px;background:#8c3f5f";
-  box.innerHTML = "<h2 style='color:#ffd45c'>🧠 لعبة الذاكرة</h2><p></p><div style='display:grid;grid-template-columns:repeat(3,1fr);gap:10px' dir='ltr'></div><b aria-live='polite'></b><button>لعبة جديدة</button>";
-  document.querySelector("footer").before(box);
-  const info = box.querySelector("p"), grid = box.querySelector("div"), msg = box.querySelector("b");
-  let open = [], found = 0, round = 0, timer;
-
-  function start() {
-    clearTimeout(timer);
-    open = []; found = 0; round++;
-    info.textContent = "طابق الصورة مع الكلمة - الجولة " + round;
-    msg.textContent = "";
-    const cards = W.flatMap(([icon, word]) => [[icon, word], [word, word]]).sort(() => Math.random() - 0.5);
-    grid.replaceChildren(...cards.map(([face, key]) => {
-      const b = document.createElement("button");
-      b.textContent = "❓";
-      b.style.cssText = "height:76px;padding:0;font-size:1.4rem";
-      b.onclick = () => {
-        if (open.length === 2 || b.textContent !== "❓") return;
-        b.textContent = face;
-        open.push({ b, key });
-        if (open.length < 2) return;
-        const [x, y] = open;
-        if (x.key === y.key) {
-          open = [];
-          if (++found === W.length) msg.textContent = "أحسنت! وجدت كل البطاقات 🎉";
-        } else timer = setTimeout(() => { x.b.textContent = y.b.textContent = "❓"; open = []; }, 900);
-      };
-      return b;
-    }));
-  }
-  box.querySelector(":scope > button").onclick = start;
-  start();
-})();
-      </script>
-      <script>
-(() => {
-  const main = document.querySelector("main");
-  const $ = s => document.querySelector(s);
-  const games = [$("main > nav"), $("#score").parentElement, $("#word"), $("#slots"), $("#msg"), $("#tiles"), $("#undo").parentElement];
-  const pages = [["🎮 الألعاب", games]];
-  main.querySelectorAll(":scope > section").forEach(s => pages.push([s.querySelector("h2").textContent, [s]]));
-
-  const menu = document.createElement("div");
-  menu.className = "row";
-  function open(i) {
-    pages.forEach(([, items], k) => {
-      items.forEach(el => el.style.display = k !== i ? "none" : el.tagName === "SECTION" ? "grid" : "");
-      menu.children[k].style.background = k === i ? "#ffd45c" : "";
-    });
-    scrollTo(0, 0);
-  }
-  pages.forEach(([name], i) => {
-    const b = document.createElement("button");
-    b.textContent = name;
-    b.onclick = () => { document.querySelectorAll("audio").forEach(a => a.pause()); open(i); };
-    menu.append(b);
-  });
-  $("main > h1").after(menu);
-  open(0);
-})();
-      </script>
-<script>
-(() => {
-  const b = document.createElement("button");
-  b.textContent = "📤 شارك الموقع مع أصدقائك";
-  b.onclick = async () => {
-    const url = location.href;
-    if (navigator.share) navigator.share({ title: "موقع البراء ابراهيم حسن للتعليم", url }).catch(() => {});
-    else window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url));
-  };
-  document.querySelector("footer").before(b);
-})();
-</script<script>
-(() => {
-  const a = document.createElement("a");
-  a.href = "https://wa.me/249902391276?text=" + encodeURIComponent("السلام عليكم، أراسلك من موقع التعليم");
-  a.target = "_blank";
-  a.rel = "noopener";
-  a.textContent = "💬 راسلني على واتساب";
-  a.style.cssText = "display:block;background:#25d366;color:#06361a;padding:14px;border-radius:14px;font-weight:700;text-decoration:none";
-  document.querySelector("footer").before(a);
-})();
-</script>
