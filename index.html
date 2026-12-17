@@ -417,3 +417,25 @@ next();
   open(0);
 })();
       </script>
+<script>
+(() => {
+  const b = document.createElement("button");
+  b.textContent = "📤 شارك الموقع مع أصدقائك";
+  b.onclick = async () => {
+    const url = location.href;
+    if (navigator.share) navigator.share({ title: "موقع البراء ابراهيم حسن للتعليم", url }).catch(() => {});
+    else window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url));
+  };
+  document.querySelector("footer").before(b);
+})();
+</script<script>
+(() => {
+  const a = document.createElement("a");
+  a.href = "https://wa.me/249902391276?text=" + encodeURIComponent("السلام عليكم، أراسلك من موقع التعليم");
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.textContent = "💬 راسلني على واتساب";
+  a.style.cssText = "display:block;background:#25d366;color:#06361a;padding:14px;border-radius:14px;font-weight:700;text-decoration:none";
+  document.querySelector("footer").before(a);
+})();
+</script>
