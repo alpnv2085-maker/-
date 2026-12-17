@@ -218,3 +218,111 @@ next();
   lesson();
 })();
 </script>
+<script>
+(() => {
+  // [العنوان، الشرح، السؤال، الصحيحة، خطأ، خطأ]
+  const P = [
+    ["الآيات 1–10: حماية الكرامة","تبدأ السورة بأحكام تحفظ الأخلاق وكرامة الناس، وتعلمنا ألا نتهم أحداً بدون دليل.","هل نتهم الناس بدون دليل؟","لا، أبداً","نعم","أحياناً"],
+    ["الآيات 11–26: حادثة الإفك","أثناء العودة من غزوة بني المصطلق تأخرت أم المؤمنين عائشة رضي الله عنها تبحث عن عقدها، فرحل الجيش. وجدها الصحابي صفوان بن المعطل وأوصلها بأدب. نشر المنافقون كلاماً كاذباً عنها، فحزنت كثيراً وصبرت نحو شهر، ثم أنزل الله براءتها. نتعلم: لا ننشر الإشاعات ونظن بالناس خيراً.","من الذي برّأ عائشة رضي الله عنها؟","الله تعالى في القرآن","التجار","الشعراء"],
+    ["الآيات 27–34: آداب وعفة","نستأذن ونسلّم قبل دخول بيوت الآخرين، ونغض البصر، ونلتزم الحياء والستر.","ماذا نفعل قبل دخول بيت غيرنا؟","نستأذن ونسلّم","ندخل مباشرة","ننظر من النافذة"],
+    ["الآيات 35–40: النور","الله نور السماوات والأرض، ويهدي المؤمنين بنوره. ومن صفاتهم أن التجارة لا تشغلهم عن ذكر الله والصلاة. أما أعمال الكافرين فشبهها الله بالسراب والظلمات.","ما الذي لا يشغل المؤمنين عن الصلاة؟","التجارة والبيع","طلب العلم","بر الوالدين"],
+    ["الآيات 41–46: قدرة الله","كل المخلوقات تسبّح الله، حتى الطير. وهو الذي يسوق السحاب وينزل المطر، وخلق كل دابة من ماء.","من ماذا خلق الله كل دابة؟","من ماء","من حجر","من خشب"],
+    ["الآيات 47–57: الطاعة","المنافقون يقولون ولا يطيعون، أما المؤمنون فيقولون: سمعنا وأطعنا. ووعد الله المؤمنين الصالحين بالاستخلاف والأمن.","ماذا يقول المؤمنون؟","سمعنا وأطعنا","لا نريد","سنفكر لاحقاً"],
+    ["الآيات 58–61: استئذان الأطفال","يستأذن الأطفال على أهلهم في ثلاثة أوقات: قبل الفجر، ووقت الظهيرة، وبعد العشاء. وإذا دخلنا البيوت نسلّم.","أي وقت من أوقات الاستئذان؟","بعد العشاء","الضحى","العصر"],
+    ["الآيات 62–64: احترام الرسول ﷺ","المؤمنون لا ينصرفون من الأمر الجامع حتى يستأذنوا الرسول ﷺ، ويحترمونه. والله يعلم كل شيء.","ماذا يفعل المؤمن قبل الانصراف؟","يستأذن","ينصرف خفية","يرفع صوته"]
+  ];
+  const box = document.createElement("section");
+  box.style.cssText = "display:grid;gap:14px;padding:18px;border-radius:18px;background:#5b3f8c;line-height:2";
+  box.innerHTML = "<h2 style='color:#ffd45c'>سورة النور</h2><div class='row'></div><h3></h3><p></p><p></p><div class='row'></div><b aria-live='polite'></b>";
+  document.querySelector("footer").before(box);
+  const [nav, row] = box.querySelectorAll(".row");
+  const [story, question] = box.querySelectorAll("p");
+  const title = box.querySelector("h3"), msg = box.querySelector("b");
+
+  function show(i) {
+    const [name, text, q, right, ...wrong] = P[i];
+    title.textContent = name;
+    story.textContent = text;
+    question.textContent = "❓ " + q;
+    msg.textContent = "";
+    row.replaceChildren(...[right, ...wrong].sort(() => Math.random() - 0.5).map(a => {
+      const b = document.createElement("button");
+      b.textContent = a;
+      b.onclick = () => msg.textContent = a === right ? "أحسنت! ✅" : "حاول مرة أخرى";
+      return b;
+    }));
+    [...nav.children].forEach((b, k) => b.style.background = k === i ? "#ffd45c" : "");
+  }
+  P.forEach((_, i) => {
+    const b = document.createElement("button");
+    b.textContent = i + 1;
+    b.onclick = () => show(i);
+    nav.append(b);
+  });
+  show(0);
+})();
+</script>
+<script>
+(() => {
+  const PRIZES = [[5,"🥉","الميدالية البرونزية"],[10,"🥈","الميدالية الفضية"],[20,"🥇","الميدالية الذهبية"],[30,"🏆","كأس البطل"]];
+  let stars = 0;
+  try { stars = Number(localStorage.getItem("stars")) || 0; } catch (e) {}
+  const done = new Set();
+
+  const bar = document.createElement("div");
+  bar.style.cssText = "position:sticky;top:6px;z-index:5;background:#fff;color:#173b57;padding:10px;border-radius:14px;font-weight:700";
+  document.querySelector("main").prepend(bar);
+
+  const pop = document.createElement("div");
+  pop.style.cssText = "position:fixed;top:35%;left:10%;right:10%;z-index:10;background:#ffd45c;color:#173b57;padding:24px;border-radius:24px;font-size:1.5rem;font-weight:700;display:none";
+  document.body.append(pop);
+
+  function draw() {
+    const won = PRIZES.filter(p => stars >= p[0]).map(p => p[1]).join(" ");
+    bar.textContent = "⭐ " + stars + "  " + won;
+  }
+
+  function reward(key) {
+    if (done.has(key)) return; // لا تتكرر النجمة لنفس السؤال
+    done.add(key);
+    stars++;
+    try { localStorage.setItem("stars", stars); } catch (e) {}
+    draw();
+    const prize = PRIZES.find(p => p[0] === stars);
+    if (prize) {
+      pop.textContent = "مبروك! ربحت " + prize[2] + " " + prize[1];
+      pop.style.display = "block";
+      setTimeout(() => pop.style.display = "none", 3000);
+    }
+  }
+
+  new MutationObserver(list => list.forEach(m => {
+    const el = m.target;
+    if (el.tagName === "PROGRESS") {
+      if (el.value > 0) reward("en" + el.value);
+    } else if ((el.id === "msg" || (el.tagName === "B" && el.closest("section"))) && el.textContent.startsWith("أحسنت")) {
+      const box = el.closest("section");
+      reward(box ? box.querySelector("h3, p").textContent : "w" + document.getElementById("word").textContent);
+    }
+  })).observe(document.querySelector("main"), { childList: true, subtree: true, attributes: true, attributeFilter: ["value"] });
+
+  draw();
+})();
+  </script>
+  <script>
+(() => {
+  const w = document.createElement("div");
+  w.style.cssText = "position:fixed;inset:0;z-index:100;background:#1f5f8b;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:24px;padding:24px;text-align:center";
+  w.innerHTML = "<div style='font-size:90px'>🐈</div><h2 style=\"font:400 2.4rem 'Lalezar',Tahoma,sans-serif;color:#ffd45c;line-height:1.6\">مرحبا بيك في موقع البراء ابراهيم حسن للتعليم</h2><button style='font-size:1.4rem;padding:14px 48px;background:#ffd45c'>ابدأ 🚀</button>";
+  document.body.append(w);
+  w.querySelector("button").onclick = () => {
+    w.remove();
+    if (window.speechSynthesis) {
+      const u = new SpeechSynthesisUtterance("مرحبا بيك في موقع البراء ابراهيم حسن للتعليم");
+      u.lang = "ar-SA";
+      u.pitch = 1.8;
+      speechSynthesis.speak(u);
+    }
+  };
+})();
+  </script>
