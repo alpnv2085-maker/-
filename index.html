@@ -97,3 +97,50 @@ next();
 </script>
 </body>
 </html>
+<script>
+(() => {
+  // [السؤال، الإجابة الصحيحة، خطأ، خطأ]
+  const Q = [
+    ["من أول الأنبياء؟","آدم","نوح","إدريس"],
+    ["من النبي الذي صنع السفينة؟","نوح","هود","صالح"],
+    ["من النبي الذي ابتلعه الحوت؟","يونس","يوسف","لوط"],
+    ["من النبي الملقب بكليم الله؟","موسى","عيسى","هارون"],
+    ["من النبي الملقب بخليل الله؟","إبراهيم","إسماعيل","إسحاق"],
+    ["من النبي الذي يُضرب به المثل في الصبر؟","أيوب","سليمان","زكريا"],
+    ["من النبي الذي ألان الله له الحديد؟","داود","يحيى","شعيب"],
+    ["من خاتم الأنبياء؟","محمد ﷺ","عيسى","موسى"],
+    ["كم عدد أركان الإسلام؟","خمسة","أربعة","ستة"],
+    ["كم عدد الصلوات المفروضة في اليوم؟","خمس","ثلاث","سبع"],
+    ["في أي شهر يصوم المسلمون الفرض؟","رمضان","شوال","رجب"],
+    ["ما أول سورة في المصحف؟","الفاتحة","البقرة","الإخلاص"],
+    ["كم عدد سور القرآن الكريم؟","114","110","120"]
+  ];
+  const box = document.createElement("section");
+  box.style.cssText = "display:grid;gap:14px;padding:18px;border-radius:18px;background:#173b57";
+  box.innerHTML = "<h2 style='color:#ffd45c'>أسئلة دينية</h2><p></p><div class='row'></div><b aria-live='polite'></b>";
+  document.querySelector("footer").before(box);
+  const q = box.querySelector("p"), row = box.querySelector(".row"), msg = box.querySelector("b");
+  let i = 0, points = 0;
+  const mix = a => a.sort(() => Math.random() - 0.5);
+  mix(Q);
+  function ask() {
+    const [text, right, ...wrong] = Q[i];
+    let answered = false;
+    q.textContent = text;
+    msg.textContent = "النقاط: " + points;
+    row.replaceChildren(...mix([right, ...wrong]).map(a => {
+      const b = document.createElement("button");
+      b.textContent = a;
+      b.onclick = () => {
+        if (answered) return;
+        answered = true;
+        if (a === right) points += 10;
+        msg.textContent = (a === right ? "أحسنت! ✅" : "الإجابة الصحيحة: " + right) + " | النقاط: " + points;
+        setTimeout(() => { i = (i + 1) % Q.length; ask(); }, 1800);
+      };
+      return b;
+    }));
+  }
+  ask();
+})();
+</script>
